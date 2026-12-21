@@ -4,47 +4,54 @@
 
 ## Problem
 
-You are given an array of integers `nums` and an integer `target`, return  *indices of the two numbers such that they add up to `target`*.
+You are given an array of integers `nums` and an integer `target`, return *indices of the two numbers such that they add up to `target`*.
 
-You may assume that each input would have  ***exactly *one solution**, and you may not use the* same* element twice.
+You may assume that each input would have ***exactly *one solution**, and you may not use the* same* element twice.
 
 You can return the answer in any order.
 
  
 
+Original
+Java
  **Example 1:** 
 
-```
-Input: nums = [2,7,11,15], target = 9
-Output: [0,1]
-Explanation: Because nums[0] + nums[1] == 9, we return [0, 1].
+ **Input:** `nums = [2,7,11,15], target = 9`
 
-```
+ **Output:** `[0,1]`
+
+ **Explanation:** 
+
+The sum of `nums[0]` and `nums[1]` is `2 + 7 = 9`, which equals the target. Therefore, the indices `[0, 1]` are returned.
 
  **Example 2:** 
 
-```
-Input: nums = [3,2,4], target = 6
-Output: [1,2]
+ **Input:** `nums = [3,2,4], target = 6`
 
-```
+ **Output:** `[1,2]`
+
+ **Explanation:** 
+
+The sum of `nums[1]` and `nums[2]` is `2 + 4 = 6`, which equals the target. Therefore, the indices `[1, 2]` are returned.
 
  **Example 3:** 
 
-```
-Input: nums = [3,3], target = 6
-Output: [0,1]
+ **Input:** `nums = [3,3], target = 6`
 
-```
+ **Output:** `[0,1]`
+
+ **Explanation:** 
+
+The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Therefore, the indices `[0, 1]` are returned.
 
  
 
  **Constraints:** 
 
-- 2 <= nums.length <= 104
-- -109 <= nums[i] <= 109
-- -109 <= target <= 109
-- Only one valid answer exists.
+- `2 <= nums.length <= 104`
+- `-109 <= nums[i] <= 109`
+- `-109 <= target <= 109`
+- **Only one valid answer exists.** 
 
  
 
@@ -53,24 +60,24 @@ Output: [0,1]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 99.38%)  
-**Memory:** 47.3 MB (beats 24.05%)  
-**Submitted:** 2026-09-17T05:08:35.372Z  
+**Runtime:** 2 ms (beats 99.36%)  
+**Memory:** 46.5 MB (beats 56.50%)  
+**Submitted:** 2026-12-21T16:10:57.870Z  
 
 ```java
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        HashMap<Integer,Integer> map=new HashMap<>();
-        int i=0;
-        for(int num:nums){
-            int complement=target-num;
-            if(map.containsKey(complement)){
-                return new int[]{map.get(complement),i};
-            }
-            map.put(num,i);
-            i++;
-        }
-        return new int[]{};
+       HashMap<Integer,Integer> map=new HashMap<>();
+       int i=0;
+       for(int num:nums){
+          int compl=target-num;
+          if(map.containsKey(compl)){
+            return new int[]{map.get(compl),i};
+          }
+          map.put(num,i);
+          i++;
+       }
+       return new int[]{};
     }
 }
 ```
